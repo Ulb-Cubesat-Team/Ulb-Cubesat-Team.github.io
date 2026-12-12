@@ -92,6 +92,7 @@ p{color:var(--text)}
 .affiliation+.affiliation{padding-left:48px;border-left:1px solid var(--line)}
 .hero-affiliation .epb-logo{width:230px}
 .hero-affiliation .org-logo img{height:48px;width:auto}
+.hero-affiliation .org-logo+.org-logo{padding-left:16px;border-left:1px solid var(--line)}
 .org-logo .logo-dark{display:none}
 .supporter-band{border-top:1px solid var(--line)}
 .supporter-list{list-style:none;margin:32px 0 0;padding:0}
@@ -294,7 +295,7 @@ html:not(.js) .experiment-panel+.experiment-panel{border-top:1px solid var(--lin
   .cta-banner>.wrap,.inline-cta{flex-direction:column;align-items:flex-start}
   .hero-affiliation{flex-direction:column;gap:24px}
   .affiliation{flex-direction:column;gap:10px}
-  .affiliation+.affiliation{padding-left:0;border-left:0}
+  .affiliation+.affiliation,.hero-affiliation .org-logo+.org-logo{padding-left:0;border-left:0}
   .supporter-feature{grid-template-columns:1fr;gap:24px}
   .supporter-feature .org-logo img{width:180px}
   .hero-actions .button{flex:1 1 100%}
