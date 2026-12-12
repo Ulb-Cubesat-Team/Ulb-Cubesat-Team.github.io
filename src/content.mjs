@@ -29,6 +29,27 @@ export const supporters = [
   { name: 'Cédric Boey', department: 'BAPP' },
 ];
 
+// Organisations supporting the project, shown on the home and partners pages and, as logos, in the home page hero.
+// `logo` is the light-theme file in assets/, `logoDark` the version for the dark theme; `width`/`height` are the files' pixel size.
+export const organisations = [
+  {
+    name: { en: 'European Space Agency', fr: 'Agence spatiale européenne' }, alt: { en: 'European Space Agency (ESA)', fr: 'Agence spatiale européenne (ESA)' },
+    logo: 'images/esa-logo.png', logoDark: 'images/esa-logo-white.png', width: 600, height: 322,
+    text: {
+      en: 'The ULB CubeSat Team is officially supported by the European Space Agency (ESA) through Fly Your Satellite! Design Booster 3, part of ESA’s Fly Your Satellite! programme for university CubeSat teams.',
+      fr: 'La ULB CubeSat Team est officiellement soutenue par l’Agence spatiale européenne (ESA) dans le cadre de Fly Your Satellite! Design Booster 3, qui fait partie du programme Fly Your Satellite! de l’ESA destiné aux équipes universitaires de CubeSat.',
+    },
+  },
+  {
+    name: { en: 'von Karman Institute for Fluid Dynamics', fr: 'Institut von Karman de dynamique des fluides' }, alt: { en: 'von Karman Institute for Fluid Dynamics (VKI)', fr: 'Institut von Karman de dynamique des fluides (VKI)' },
+    logo: 'images/vki-logo.png', logoDark: 'images/vki-logo-white.png', width: 720, height: 202,
+    text: {
+      en: 'The von Karman Institute for Fluid Dynamics (VKI) supports the team with its experts, its knowledge and access to its facilities.',
+      fr: 'L’Institut von Karman de dynamique des fluides (VKI) soutient l’équipe par l’expertise de ses spécialistes, ses connaissances et l’accès à ses installations.',
+    },
+  },
+];
+
 // Add real, dated posts here, newest first.
 // Example: { date: '2027-01-15', title: {en: '…', fr: '…'}, body: {en: '…', fr: '…'} }
 export const announcements = [];
@@ -44,7 +65,8 @@ export const copy = {
     footerLine: 'A student project at the École polytechnique de Bruxelles, Université libre de Bruxelles.',
     contact: 'Contact', socials: 'Follow us', back: 'Go to the home page', partOf: 'A project of',
     logoAlt: 'École polytechnique de Bruxelles, Université libre de Bruxelles',
-    supportedBy: 'Supported by', esaAlt: 'European Space Agency (ESA)', esaProgramme: 'Fly Your Satellite! Design Booster 3',
+    supportedBy: 'Supported by',
+    support: { eyebrow: 'Supported by', title: 'Organisations supporting the project' },
     home: {
       eyebrow: 'Student space project · ULB',
       title: 'Studying air intakes in very low Earth orbit',
@@ -119,8 +141,6 @@ export const copy = {
       eyebrow: 'Partners', title: 'Partner with us',
       intro: 'We are seeking partnerships for the 2026–2027 academic year. If your company, lab or organisation would like to support a student-built satellite, we would love to hear from you.',
       contact: 'Contact us about a partnership', subject: 'Partnership',
-      esaEyebrow: 'Supported by', esaTitle: 'European Space Agency',
-      esaText: 'The ULB CubeSat Team is officially supported by the European Space Agency (ESA) through Fly Your Satellite! Design Booster 3, part of ESA’s Fly Your Satellite! programme for university CubeSat teams.',
       waysTitle: 'Ways to get involved',
       ways: [['Expertise', 'Technical advice, design reviews or mentoring for our engineering leads.'], ['Hardware and facilities', 'Components, tools, or access to test and integration facilities.'], ['Funding', 'Financial support for prototypes, testing and launch preparation.']],
       ctaTitle: 'Interested?', ctaText: 'Write to us and we will get back to you to discuss how we could work together.',
@@ -142,7 +162,8 @@ export const copy = {
     footerLine: 'Un projet étudiant de l’École polytechnique de Bruxelles, Université libre de Bruxelles.',
     contact: 'Contact', socials: 'Nous suivre', back: 'Retour à l’accueil', partOf: 'Un projet de',
     logoAlt: 'École polytechnique de Bruxelles, Université libre de Bruxelles',
-    supportedBy: 'Avec le soutien de', esaAlt: 'Agence spatiale européenne (ESA)', esaProgramme: 'Fly Your Satellite! Design Booster 3',
+    supportedBy: 'Avec le soutien de',
+    support: { eyebrow: 'Avec le soutien de', title: 'Les organisations qui soutiennent le projet' },
     home: {
       eyebrow: 'Projet spatial étudiant · ULB',
       title: 'Étudier les entrées d’air en orbite terrestre très basse',
@@ -217,8 +238,6 @@ export const copy = {
       eyebrow: 'Partenaires', title: 'Devenir partenaire',
       intro: 'Nous recherchons des partenaires pour l’année académique 2026–2027. Si votre entreprise, votre laboratoire ou votre organisation souhaite soutenir un satellite conçu par des étudiants, contactez-nous.',
       contact: 'Nous contacter pour un partenariat', subject: 'Partenariat',
-      esaEyebrow: 'Avec le soutien de', esaTitle: 'Agence spatiale européenne',
-      esaText: 'La ULB CubeSat Team est officiellement soutenue par l’Agence spatiale européenne (ESA) dans le cadre de Fly Your Satellite! Design Booster 3, qui fait partie du programme Fly Your Satellite! de l’ESA destiné aux équipes universitaires de CubeSat.',
       waysTitle: 'Comment nous soutenir',
       ways: [['Expertise', 'Conseils techniques, revues de conception ou mentorat pour nos responsables de sous-systèmes.'], ['Matériel et installations', 'Composants, outils, ou accès à des installations de test et d’intégration.'], ['Financement', 'Soutien financier pour les prototypes, les essais et la préparation du lancement.']],
       ctaTitle: 'Intéressé ?', ctaText: 'Écrivez-nous et nous reviendrons vers vous pour discuter d’une collaboration.',

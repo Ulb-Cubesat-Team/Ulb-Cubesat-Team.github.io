@@ -91,13 +91,13 @@ p{color:var(--text)}
 .affiliation{display:flex;align-items:center;gap:16px}
 .affiliation+.affiliation{padding-left:48px;border-left:1px solid var(--line)}
 .hero-affiliation .epb-logo{width:230px}
-.hero-affiliation .esa-logo img{width:90px}
-.affiliation-programme{max-width:130px;text-align:left;line-height:1.35}
-.esa-logo .logo-dark{display:none}
-.supporter-feature{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:center}
-.supporter-feature .esa-logo img{width:100%}
+.hero-affiliation .org-logo img{height:48px;width:auto}
+.org-logo .logo-dark{display:none}
 .supporter-band{border-top:1px solid var(--line)}
-.supporter-feature .body-large{margin-top:12px;max-width:640px}
+.supporter-list{list-style:none;margin:32px 0 0;padding:0}
+.supporter-feature{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:center;padding-block:32px;border-top:1px solid var(--line)}
+.supporter-feature .org-logo img{width:100%;max-height:120px;object-fit:contain;object-position:left center}
+.supporter-feature .body-large{margin-top:8px;max-width:640px}
 
 
 figcaption{font-size:13px;color:var(--muted);margin-top:10px}
@@ -248,8 +248,8 @@ html:not(.js) .experiment-panel+.experiment-panel{border-top:1px solid var(--lin
 [data-theme=dark] .brand .logo-light{display:none}
 [data-theme=dark] .brand .logo-dark{display:block}
 [data-theme=dark] .epb-logo{background:#fff;padding:6px 10px;border-radius:4px}
-[data-theme=dark] .esa-logo .logo-light{display:none}
-[data-theme=dark] .esa-logo .logo-dark{display:block}
+[data-theme=dark] .org-logo .logo-light{display:none}
+[data-theme=dark] .org-logo .logo-dark{display:block}
 [data-theme=dark] .cta-banner{background:#163a6b}
 [data-theme=dark] a.card:hover{box-shadow:0 2px 16px rgba(0,0,0,.35)}
 [data-theme=dark] .intake-shell path,[data-theme=dark] .measurement-lines{stroke:#8db9ee}
@@ -295,9 +295,8 @@ html:not(.js) .experiment-panel+.experiment-panel{border-top:1px solid var(--lin
   .hero-affiliation{flex-direction:column;gap:24px}
   .affiliation{flex-direction:column;gap:10px}
   .affiliation+.affiliation{padding-left:0;border-left:0}
-  .affiliation-programme{max-width:none;text-align:center}
   .supporter-feature{grid-template-columns:1fr;gap:24px}
-  .supporter-feature .esa-logo img{width:160px}
+  .supporter-feature .org-logo img{width:180px}
   .hero-actions .button{flex:1 1 100%}
   .experiment-tabs{overflow-x:auto}
   .experiment-tabs button{white-space:nowrap;padding-inline:12px}
