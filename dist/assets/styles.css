@@ -96,6 +96,7 @@ p{color:var(--text)}
 .esa-logo .logo-dark{display:none}
 .supporter-feature{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:center}
 .supporter-feature .esa-logo img{width:100%}
+.supporter-band{border-top:1px solid var(--line)}
 .supporter-feature .body-large{margin-top:12px;max-width:640px}
 
 

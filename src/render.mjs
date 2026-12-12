@@ -49,11 +49,18 @@ function pageHero(t, extra = '') {
   return `<section class="page-hero"><div class="wrap">${eyebrow(t.eyebrow)}<h1>${e(t.title)}</h1><div class="page-hero-bottom"><p class="intro">${e(t.intro)}</p>${extra}</div></div></section>`;
 }
 
+// The ESA support block, shown on the home and partners pages.
+function esaFeature(lang, asset) {
+  const c = copy[lang].partners;
+  return `<div class="wrap section supporter-feature">${esaLogo(lang, asset)}<div>${eyebrow(c.esaEyebrow)}<h2>${e(c.esaTitle)}</h2><p class="body-large">${e(c.esaText)}</p></div></div>`;
+}
+
 function home(lang, asset) {
   const t = copy[lang], h = t.home;
   return `<section class="home-hero"><div class="wrap hero-grid"><div class="hero-copy">${eyebrow(h.eyebrow)}<h1>${e(h.title)}</h1><p class="intro">${e(h.intro)}</p><div class="hero-actions">${link('payload.html', h.primary, 'button button-primary')}${link('recruitment.html', h.secondary, 'button button-secondary')}</div><div class="hero-affiliation"><div class="affiliation"><span>${e(t.partOf)}</span>${logo(lang, asset)}</div><div class="affiliation"><span>${e(t.supportedBy)}</span>${esaLogo(lang, asset)}<span class="affiliation-programme">${e(t.esaProgramme)}</span></div></div></div></div></section>
   <section class="facts-strip" aria-label="${lang === 'fr' ? 'Chiffres clés' : 'Key facts'}"><dl class="wrap facts-grid">${h.facts.map(([value, label]) => `<div><dt>${e(label)}</dt><dd>${e(value)}</dd></div>`).join('')}</dl></section>
   <section class="section wrap mission-section"><div>${eyebrow(h.missionLabel)}<h2>${e(h.missionTitle)}</h2>${h.missionText.map(p => `<p class="body-large">${e(p)}</p>`).join('')}${link('payload.html', h.missionLink)}</div><div><h3 class="list-title">${e(h.stepsTitle)}</h3><ol class="numbered-list">${h.steps.map(([title, body]) => `<li><h4>${e(title)}</h4><p>${e(body)}</p></li>`).join('')}</ol></div></section>
+  <section class="supporter-band">${esaFeature(lang, asset)}</section>
   <section class="section-alt"><div class="wrap section"><h2>${e(h.exploreTitle)}</h2><div class="card-grid">${h.explore.map(([page, title, body]) => `<a href="${page.includes('.') ? page : filename(page)}" class="card"><h3>${e(title)}${arrow}</h3><p>${e(body)}</p></a>`).join('')}</div></div></section>
   <section class="cta-banner"><div class="wrap"><div><h2>${e(h.joinTitle)}</h2><p>${e(h.joinText)}</p></div>${link('recruitment.html', h.joinLink, 'button button-white')}</div></section>`;
 }
@@ -95,7 +102,7 @@ export function redirect(lang, target) {
 
 function partners(lang, asset) {
   const c = copy[lang].partners, mail = `mailto:${links.email}?subject=${encodeURIComponent(c.subject)}`;
-  return `${pageHero(c, `<div class="hero-action">${link(mail, c.contact, 'button button-primary')}</div>`)}<section class="section-alt"><div class="wrap section supporter-feature">${esaLogo(lang, asset)}<div>${eyebrow(c.esaEyebrow)}<h2>${e(c.esaTitle)}</h2><p class="body-large">${e(c.esaText)}</p></div></div></section><section class="section wrap"><h2 class="section-title">${e(c.waysTitle)}</h2><div class="card-grid">${c.ways.map(([title, body]) => `<article class="card card-static"><h3>${e(title)}</h3><p>${e(body)}</p></article>`).join('')}</div><div class="inline-cta"><div><h3>${e(c.ctaTitle)}</h3><p>${e(c.ctaText)}</p></div>${link(mail, links.email)}</div></section>`;
+  return `${pageHero(c, `<div class="hero-action">${link(mail, c.contact, 'button button-primary')}</div>`)}<section class="section-alt">${esaFeature(lang, asset)}</section><section class="section wrap"><h2 class="section-title">${e(c.waysTitle)}</h2><div class="card-grid">${c.ways.map(([title, body]) => `<article class="card card-static"><h3>${e(title)}</h3><p>${e(body)}</p></article>`).join('')}</div><div class="inline-cta"><div><h3>${e(c.ctaTitle)}</h3><p>${e(c.ctaText)}</p></div>${link(mail, links.email)}</div></section>`;
 }
 
 function announcementPage(lang) {
